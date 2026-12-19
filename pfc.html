@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFC計算ツール|減量・増量の目標カロリーとたんぱく質量を無料で計算</title>
+<meta name="description" content="身長・体重・年齢・活動量から、減量・維持・増量に必要な1日の摂取カロリーとPFCバランス(たんぱく質・脂質・炭水化物のグラム数)を計算します。登録不要・無料。入力した内容はどこにも送信されません。">
+<link rel="canonical" href="https://yuui1019.github.io/mytrainer/pfc.html">
+<meta name="apple-itunes-app" content="app-id=6832133633">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PFC計算ツール|減量・増量の目標カロリーを無料で計算">
+<meta property="og:description" content="身長・体重・年齢・活動量から、1日の摂取カロリーとPFCバランスを計算。登録不要・無料。">
+<meta property="og:url" content="https://yuui1019.github.io/mytrainer/pfc.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PFC計算ツール",
+      "url": "https://yuui1019.github.io/mytrainer/pfc.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "PFCバランスとは何ですか?", "acceptedAnswer": { "@type": "Answer", "text": "たんぱく質(Protein)・脂質(Fat)・炭水化物(Carbohydrate)の3つの栄養素が、1日の摂取カロリーのうちどれだけを占めるかの割合です。" } },
+        { "@type": "Question", "name": "減量中のたんぱく質は何g必要ですか?", "acceptedAnswer": { "@type": "Answer", "text": "筋肉を落とさずに減量するには、体重1kgあたり約2.0gが目安です。このツールでは、減量2.0g・維持1.6g・増量1.8g/kgで計算しています。" } },
+        { "@type": "Question", "name": "1週間に何kgまで減らしてよいですか?", "acceptedAnswer": { "@type": "Answer", "text": "筋肉の減少やリバウンドを防ぐため、体重の1%/週以内が目安です。このツールでは、それを超える設定は自動的に上限に抑えます。" } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --text:#111827; --muted:#6b7280; --line:#e5e7eb; --brand:#0f766e; --brand-soft:#ccfbf1; --p:#2563eb; --f:#d97706; --c:#16a34a; --warn-bg:#fef3c7; --warn:#92400e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b0f14; --card:#151b23; --text:#e5e7eb; --muted:#9ca3af; --line:#273040; --brand:#2dd4bf; --brand-soft:#134e4a; --warn-bg:#3b2f0b; --warn:#fcd34d; } }
+* { box-sizing: border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+a { color: var(--brand); }
+header { background:var(--brand); color:#fff; padding:28px 16px 24px; text-align:center; }
+@media (prefers-color-scheme: dark) { header { background:#134e4a; } }
+header h1 { margin:0; font-size:24px; }
+header p { margin:6px 0 0; opacity:.9; font-size:14px; }
+main { max-width:680px; margin:0 auto; padding:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+input, select { width:100%; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.field { margin-bottom:12px; }
+.btn { display:block; width:100%; text-align:center; font:inherit; font-weight:700; border:0; border-radius:12px; padding:13px 16px; background:var(--brand); color:#fff; cursor:pointer; text-decoration:none; }
+@media (prefers-color-scheme: dark) { .btn { color:#0b0f14; } }
+.big { font-size:40px; font-weight:800; line-height:1.1; }
+.muted { color:var(--muted); font-size:13px; }
+.macro { margin-top:12px; }
+.macro .row { display:flex; justify-content:space-between; font-size:15px; }
+.bar { height:10px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:4px; }
+.bar > i { display:block; height:100%; }
+.warn { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:10px 12px; font-size:14px; margin-top:10px; }
+.cta { border-color:var(--brand); }
+h2 { font-size:18px; margin:4px 0 10px; }
+h3 { font-size:16px; margin:16px 0 6px; }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+td, th { border-bottom:1px solid var(--line); padding:6px; text-align:left; }
+footer { text-align:center; font-size:12px; color:var(--muted); padding:20px 16px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PFC計算ツール</h1>
+  <p>減量・増量の目標カロリーとPFCを無料で計算</p>
+</header>
+<main>
+  <form id="form" class="card">
+    <div class="grid2">
+      <div class="field"><label for="sex">性別</label><select id="sex" name="sex"><option value="male">男性</option><option value="female">女性</option></select></div>
+      <div class="field"><label for="age">年齢</label><input id="age" name="age" type="number" inputmode="numeric" min="13" max="90" value="30" required></div>
+      <div class="field"><label for="heightCm">身長(cm)</label><input id="heightCm" name="heightCm" type="number" inputmode="decimal" min="100" max="250" step="0.1" value="170" required></div>
+      <div class="field"><label for="weightKg">体重(kg)</label><input id="weightKg" name="weightKg" type="number" inputmode="decimal" min="25" max="300" step="0.1" value="70" required></div>
+    </div>
+    <div class="field"><label for="activity">普段の活動量</label><select id="activity" name="activity"></select></div>
+    <div class="grid2">
+      <div class="field"><label for="goal">目標</label><select id="goal" name="goal"></select></div>
+      <div class="field"><label for="rate">ペース(kg/週)</label><input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="1" step="0.05" value="0.5"></div>
+    </div>
+    <button class="btn" type="submit">計算する</button>
+    <p class="muted" style="margin:10px 0 0">入力した内容はこのページの中だけで計算し、どこにも送信しません。</p>
+  </form>
+
+  <section id="result" class="card" hidden aria-live="polite"></section>
+
+  <section class="card cta">
+    <h2>毎日の記録と目標の見直しは、アプリで</h2>
+    <p>iPhoneアプリ「マイトレーナー」なら、この計算をもとに<b>毎日の食事・体重・筋トレを記録</b>でき、体重の変化に合わせて目標カロリーを自動で見直します。文部科学省の食品成分表から2,500品目以上を検索できます。登録不要・無料で、記録はiPhoneの中だけに保存されます。</p>
+    <a class="btn" href="https://apps.apple.com/jp/app/id6832133633" rel="noopener">App Storeで見る(無料)</a>
+  </section>
+
+  <article class="card">
+    <h2>PFCバランスとは</h2>
+    <p>たんぱく質(Protein)・脂質(Fat)・炭水化物(Carbohydrate)の3つの栄養素が、1日の摂取カロリーのうちどれだけを占めるかの割合です。同じカロリーでも、PFCの配分で体の変わり方は大きく変わります。減量中に筋肉を落とさないためには、まず<b>たんぱく質を十分にとる</b>ことが大切です。</p>
+
+    <h3>このツールの計算方法</h3>
+    <table>
+      <tr><th>項目</th><th>計算方法</th></tr>
+      <tr><td>基礎代謝</td><td>Mifflin-St Jeor式(男性:10×体重+6.25×身長−5×年齢+5、女性:同−161)</td></tr>
+      <tr><td>1日の消費カロリー</td><td>基礎代謝 × 活動係数(1.2〜1.725)</td></tr>
+      <tr><td>目標カロリー</td><td>体脂肪1kg ≒ 7,200kcal として、ペースに応じて増減。減量の不足分の3割は運動で消費する想定</td></tr>
+      <tr><td>たんぱく質</td><td>減量 2.0g/kg・維持 1.6g/kg・増量 1.8g/kg(BMI30以上はBMI25相当の体重で計算)</td></tr>
+      <tr><td>脂質</td><td>目標カロリーの25%(体重×0.6g以上)</td></tr>
+      <tr><td>炭水化物</td><td>残りのカロリー</td></tr>
+    </table>
+    <p class="muted">減量ペースは体重の1%/週まで、摂取カロリーは基礎代謝(男性1,500/女性1,200kcal以上)を下回らないようにしています。</p>
+
+    <h3>よくある質問</h3>
+    <p><b>Q. 減量中のたんぱく質は何g必要?</b><br>筋肉を落とさずに減量するなら、体重1kgあたり約2.0gが目安です(体重70kgなら約140g)。</p>
+    <p><b>Q. 1週間に何kgまで減らしていい?</b><br>体重の1%/週以内が目安です。それより速いと筋肉が落ちやすく、リバウンドの原因になります。</p>
+    <p><b>Q. 増量でも脂肪をつけすぎないコツは?</b><br>増えるペースを0.25kg/週前後に抑え、たんぱく質をしっかりとりながら筋トレの重量を少しずつ上げていきます。</p>
+  </article>
+
+  <p class="muted">本ツールの数値は一般的な健康な成人を想定した目安で、医療上の助言ではありません。持病のある方、妊娠中・授乳中の方、18歳未満の方は医師にご相談ください。</p>
+</main>
+<footer>
+  <a href="./">マイトレーナー</a> ・ <a href="methods.html">計算方法と出典</a> ・ <a href="privacy.html">プライバシーポリシー</a>
+</footer>
+
+<script type="module">
+import { ACTIVITY_LEVELS, GOALS, nutritionPlan, trainingPlan } from "./calc.js";
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+$("#activity").innerHTML = Object.entries(ACTIVITY_LEVELS).map(([k, v]) => `<option value="${k}" ${k === "light" ? "selected" : ""}>${esc(v.label)}</option>`).join("");
+$("#goal").innerHTML = Object.entries(GOALS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
+$("#goal").addEventListener("change", (e) => {
+  const g = GOALS[e.target.value];
+  $("#rate").value = g.defaultRate;
+  $("#rate").disabled = e.target.value === "maintain";
+});
+
+function bar(label, g, kcalPerG, total, color) {
+  const kcal = g * kcalPerG;
+  const pct = Math.round((kcal / total) * 100);
+  return `<div class="macro"><div class="row"><span>${label}</span><span><b>${g}g</b> <span class="muted">(${Math.round(kcal)}kcal・${pct}%)</span></span></div>
+    <div class="bar"><i style="width:${pct}%;background:${color}"></i></div></div>`;
+}
+
+$("#form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const profile = {
+    sex: f.sex, age: +f.age, heightCm: +f.heightCm, weightKg: +f.weightKg, activity: f.activity,
+    goal: f.goal, rateKgPerWeek: f.goal === "maintain" ? 0 : +(f.rate || 0), exerciseShare: 0.3,
+    daysPerWeek: 3, experience: "beginner", equipment: "gym",
+  };
+  const n = nutritionPlan(profile);
+  const t = trainingPlan(profile, n);
+  const goalText = { cut: `減量(${n.rateKgPerWeek}kg/週)`, maintain: "維持", bulk: `増量(${n.rateKgPerWeek}kg/週)` }[n.goal];
+  $("#result").hidden = false;
+  $("#result").innerHTML = `
+    <h2>あなたの目標:${goalText}</h2>
+    <div class="muted">1日の摂取カロリー</div>
+    <div class="big">${n.targetKcal.toLocaleString()}<small style="font-size:16px"> kcal</small></div>
+    ${bar("たんぱく質 P", n.proteinG, 4, n.targetKcal, "var(--p)")}
+    ${bar("脂質 F", n.fatG, 9, n.targetKcal, "var(--f)")}
+    ${bar("炭水化物 C", n.carbsG, 4, n.targetKcal, "var(--c)")}
+    <p class="muted" style="margin-top:12px">基礎代謝 ${n.bmr.toLocaleString()}kcal / 1日の消費カロリー ${n.tdee.toLocaleString()}kcal</p>
+    ${n.goal === "cut" ? `<p>運動での消費の目安:<b>${n.exerciseKcalPerDay}kcal/日</b>(例:早歩きなど会話できる強度の有酸素を週${t.cardio.zone2MinPerWeek}分、心拍${t.cardio.zone2Hr[0]}〜${t.cardio.zone2Hr[1]}bpm)</p>` : ""}
+    ${n.warnings.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}
+    <p style="margin-bottom:0">たんぱく質${n.proteinG}gは、鶏むね肉(皮なし)なら約${Math.round(n.proteinG / 0.233)}g分です。毎日の記録はアプリが便利です。</p>`;
+  $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+</script>
+</body>
+</html>
